@@ -1,0 +1,86 @@
+[package]
+name = "shappay-api"
+version = "0.1.0"
+edition = "2021"
+authors = ["Shappay Engineering <dev@shappay.ng>"]
+description = "Shappay NQR-compliant bank payment API"
+
+[[bin]]
+name = "shappay-api"
+path = "src/main.rs"
+
+[dependencies]
+# ── Web Framework ──────────────────────────────────────────────
+axum            = { version = "0.7", features = ["macros", "multipart"] }
+axum-extra      = { version = "0.9", features = ["typed-header"] }
+tower           = { version = "0.4", features = ["full"] }
+tower-http      = { version = "0.5", features = ["cors", "trace", "request-id", "compression-gzip", "limit"] }
+tokio           = { version = "1",   features = ["full"] }
+hyper           = { version = "1",   features = ["full"] }
+
+# ── Database ────────────────────────────────────────────────────
+sqlx = { version = "0.7", features = [
+    "runtime-tokio-native-tls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "bigdecimal",
+    "json",
+    "migrate",
+] }
+
+# ── Redis ───────────────────────────────────────────────────────
+redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# ── Serialization ───────────────────────────────────────────────
+serde            = { version = "1", features = ["derive"] }
+serde_json       = "1"
+
+# ── Auth / Crypto ───────────────────────────────────────────────
+jsonwebtoken     = "9"
+argon2           = "0.5"
+totp-rs          = { version = "5", features = ["qr"] }
+aes-gcm          = "0.10"
+rand             = "0.8"
+hmac             = "0.12"
+sha2             = "0.10"
+hex              = "0.4"
+crc              = "3"         # CRC16-CCITT for NQR payload
+
+# ── QR Code ─────────────────────────────────────────────────────
+qrcode           = "0.13"
+image            = { version = "0.24", features = ["png"] }
+base64           = "0.21"
+
+# ── Validation ──────────────────────────────────────────────────
+validator        = { version = "0.17", features = ["derive"] }
+regex            = "1"
+once_cell        = "1"
+
+# ── Observability ───────────────────────────────────────────────
+tracing                  = "0.1"
+tracing-subscriber       = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender         = "0.2"
+
+# ── Utils ────────────────────────────────────────────────────────
+uuid             = { version = "1", features = ["v4", "serde"] }
+chrono           = { version = "0.4", features = ["serde"] }
+bigdecimal       = { version = "0.4", features = ["serde"] }
+thiserror        = "1"
+anyhow           = "1"
+dotenvy          = "0.15"
+reqwest          = { version = "0.11", features = ["json", "rustls-tls"] }
+async-trait      = "0.1"
+futures          = "0.3"
+bytes            = "1"
+
+[dev-dependencies]
+tokio            = { version = "1", features = ["test-util", "full"] }
+fake             = { version = "2", features = ["derive"] }
+
+[profile.release]
+opt-level       = 3
+lto             = true
+codegen-units   = 1
+panic           = "abort"
+strip           = true

@@ -1,0 +1,27 @@
+/// Machine-readable CBN/Shappay error codes.
+pub const ERR_VALIDATION: &str = "VALIDATION_ERROR";
+pub const ERR_UNAUTHENTICATED: &str = "UNAUTHENTICATED";
+pub const ERR_FORBIDDEN: &str = "FORBIDDEN";
+pub const ERR_NOT_FOUND: &str = "NOT_FOUND";
+pub const ERR_CONFLICT: &str = "CONFLICT";
+pub const ERR_RATE_LIMITED: &str = "RATE_LIMITED";
+pub const ERR_IDEMPOTENCY_CONFLICT: &str = "IDEMPOTENCY_CONFLICT";
+pub const ERR_INTERNAL: &str = "INTERNAL_SERVER_ERROR";
+
+// Transaction-specific
+pub const ERR_INSUFFICIENT_FUNDS: &str = "INSUFFICIENT_FUNDS";
+pub const ERR_DAILY_LIMIT_EXCEEDED: &str = "DAILY_LIMIT_EXCEEDED";
+pub const ERR_TRANSACTION_LIMIT_EXCEEDED: &str = "TRANSACTION_LIMIT_EXCEEDED";
+pub const ERR_INVALID_PIN: &str = "INVALID_PIN";
+pub const ERR_ACCOUNT_FROZEN: &str = "ACCOUNT_FROZEN";
+pub const ERR_DUPLICATE_TRANSACTION: &str = "DUPLICATE_TRANSACTION";
+
+// QR / NQR-specific
+pub const ERR_QR_INVALID: &str = "QR_INVALID";
+pub const ERR_QR_EXPIRED: &str = "QR_EXPIRED";
+pub const ERR_QR_CRC_MISMATCH: &str = "QR_CRC_MISMATCH";
+pub const ERR_QR_PAYLOAD_FORMAT: &str = "QR_PAYLOAD_FORMAT_ERROR";
+
+// KYC
+pub const ERR_KYC_UNVERIFIED: &str = "KYC_UNVERIFIED";
+pub const ERR_BVN_MISMATCH: &str = "BVN_MISMATCH";
